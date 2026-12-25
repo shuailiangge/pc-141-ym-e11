@@ -1,0 +1,6 @@
+Unsigned terms 64, positive signed terms 36, signed mass at equal weights 8
+All four slicings have character rows. The global sign is not a character.
+First-nonzero packet sizes [32, 16, 8, 4, 2, 1]
+Every surviving row is an electric subgroup on both complementary axes.
+Free-label probabilities 1/9 8/9 1/2
+These finite checks do not certify the limiting measures or OS spectra.

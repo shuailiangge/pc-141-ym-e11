@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.95in,bottom=.95in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{navy}{HTML}{143451}
+\definecolor{teal}{HTML}{08675F}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Local spectral equivalence under flat center gauging},pdfauthor={Shuailiang Ge}]{hyperref}
+\pagestyle{myheadings}
+\markright{\normalfont\small\color{navy}PC-141\quad / \quad YM-E11\hfill Partial result\qquad}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt plus 1pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\secname}[1]{\par\medskip{\large\bfseries\color{navy}#1}\par\smallskip}
+\newcommand{\topic}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}\newcommand{\e}{\varepsilon}
+\newcommand{\id}{\mathbf1}
+\newcommand{\issue}[1]{\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/#1}{\##1}}
+\linespread{1.055}
+\begin{document}
+{\color{teal}\small\bfseries PHYSICS COMMONS \quad / \quad PARTIAL RESULT \quad / \quad 25 DECEMBER 2026}\par
+{\color{navy}\fontsize{20.74}{25}\selectfont\bfseries Local spectral equivalence under\\flat center gauging\par}
+{\small Shuailiang Ge \quad $\cdot$ \quad Beijing Institute of Technology \quad $\cdot$ \quad AI assistance disclosed on p.~6}
+\medskip
+
+Does summing flat central fluxes remove a band of local excitations? We compare a periodic lattice theory with a flux sum built from the same plaquette weights. Even when their common limiting data describe a mixture, a local test has positive spectral weight in exactly the same windows in both reconstructions. The weights can differ. The result includes discrete angles for which the finite-volume sum is signed or complex.
+
+\secname{1. Main result}
+Let $G$ be compact metrizable and $K$ a finite central subgroup. Section 2 defines the common local observables and the admissible phases $\e$ on $K^6$. Use even four-tori. Each flux class $b$ contributes a positive measure $T_b$ divided by the \emph{periodic} partition function, so $T_0(1)=1$. Take a common subsequence with local limits $\mu_b$. Define
+\[
+ \nu=\sum_b\e(b)\mu_b,\qquad M=\nu(1),\qquad
+ C=\sum_b\max\{0,\operatorname{Re}\e(b)\},\qquad \rho=\nu/M.
+\]
+\topic{Theorem.} At fixed lattice spacing with all periods tending to infinity, or for the bounded scaling coordinates of Section 5, the limiting measures obey
+\begin{equation}
+ \mu_0\ \le\ \nu\ \le\ C\mu_0,\qquad 1\le M\le C. \tag{1}
+\end{equation}
+The inequalities hold on ordinary Borel events. For the translation representations (in the scaling case assume (6)), $\rho$ and $\mu_0$ have the same translation-ergodic components up to reweighting and null sets. Their local Osterwalder--Schrader (OS) translation representations are unitarily equivalent. In addition, for the \emph{same} bounded continuous local test $F$ supported strictly in positive time and every joint Borel window $\Delta$,
+\begin{equation}
+ \boxed{\quad M^{-1}\sigma_{0,F}(\Delta)
+ \ \le\ \sigma_{\rho,F}(\Delta)
+ \ \le\ (C/M)\sigma_{0,F}(\Delta).\quad} \tag{2}
+\end{equation}
+Here $\sigma_{\mu,F}(\Delta)=\|E_\mu(\Delta)[F]_\mu\|^2$. The variables are the one-step transfer parameter and spatial momentum on the lattice, or energy and spatial momentum in the scaling limit. In the latter case the OS spaces refer only to the specified family of bounded coordinates.
+
+For $SU(2)$ and $K=\Z_2$ the constants $C$ are 64 and 36 at the two discrete angles. No clustering, mass gap or choice of a pure phase enters the proof. The conclusion concerns the flat sum. Identifying a faithful $SO(3)$ Wilson continuum theory still requires a separate dynamical argument.
+\newpage
+
+\secname{2. Common observables and one reflection}
+Take even periods $N_i\ge4$, normalized Haar link measures and strictly positive continuous plaquette class functions $w_f$ invariant under inversion. They may depend on the coordinate plane and regulator, and are constant under translations. A closed $K$-valued two-cochain $B$ represents $b\in H^2(\mathbb T^4,K)=K^6$. Write $K$ additively and $\iota$ for its inclusion. Set
+\[
+ Z_B[A]=\int A(U,B)\prod_f w_f\big(\iota(B_f)U_{\partial f}\big)\,dU,
+ \qquad T_b(A)=Z_B[A]/Z_0[1],\qquad z_b=T_b(1).
+\]
+On a contractible box solve $B=d\lambda$ and evaluate a vertex-gauge-invariant test on $\iota(\lambda)U$. Two choices differ by a vertex gauge change. Simultaneously shifting $B$ by $d\alpha$ and $U$ by $\iota(-\alpha)$ proves representative independence. Products on overlapping boxes agree with the prescription on a common enlargement. This includes quotient-link tests and permits a contractible Wilson loop with its compensating surface. Winding operators are excluded. Averaging representatives within a class gives an ordinary stationary law of mass $z_b$, since translations act trivially on cohomology.
+
+Choose axis $i$ as time. Write $b=(e,m)$ for its three incident and three transverse fluxes. Require $|\e|=1$ and, in \emph{each} slicing, $\e(e,m)$ a character of $e\in K^3$ for fixed $m$, identically one for $m=0$. For $K=\Z_\ell$ one example is
+\begin{equation}
+ \e_p(b)=\exp\!\left[2\pi i p(b_{12}b_{34}-b_{13}b_{24}+b_{14}b_{23})/\ell\right].
+ \tag{3}
+\end{equation}
+For $\ell=2$, $p=1$ this is $(-1)^{e\cdot m}$. The zero magnetic row has eight plus signs and each of the other seven rows has four, giving $C=36$. This sign is not a character on all six fluxes.
+
+\topic{Cut identity.} Write $J$ for geometric site reflection and $\Theta g=\overline{Jg}$. For tests strictly inside one half, with a missed cut in each transverse circle, one has
+\begin{equation}
+ Z_B[(\Theta g)h]=\langle K_g,R_eK_h\rangle,\qquad
+ \|K_g\|^2=Z_{(0,m)}[(\Theta g)g]. \tag{4}
+\end{equation}
+Indeed represent each transverse flux by a sheet at fixed coordinates in its plane, away from the transverse box. Integrate one half into a kernel of the spatial links on its two ends, assigning half of each boundary plaquette action to either side. Shifting the far end of this half by a closed spatial center cochain of holonomies $e$ leaves spatial plaquettes unchanged. Its three seams supply the incident fluxes on the last layer of temporal plaquettes. The seams can avoid the tests. The opposite half gives the conjugate kernel. The shifts act by a unitary representation $R_e$ on boundary Haar space. The seams can be moved for each new cut by transporting the local lifts. The same identity holds for bounded measurable tests by the half-integral formula.
+
+Constants in (4) give $0<z_{e,m}\le z_{0,m}\le1$ by successive deletions, since any three axes meet every plane. For any subgroup $H\le K^3$ and character $\chi$, the average of $\chi(e)R_e$ over $H$ is an orthogonal projection by the character law and $R_e^*=R_{-e}$. Thus the functional $\sum_{e\in H}\chi(e)T_{e,m}$ is reflection positive on this cut.
+\newpage
+
+\secname{3. From reflected products to ordinary events}
+The support of every fixed test below occupies a vanishing fraction of each period. The argument applies to bounded regulator-dependent tests with that property.
+
+\topic{One-direction lemma.} Let $Q$ be a stationary combination of columns, reflection positive across every site plane in one chosen direction. Write $q=Q(1)\ge0$ and assume $|Q(A)|\le B_*$ for every contraction on the enlarged boxes used below, uniformly in the volume. One may take the sum of the absolute coefficients, since $z_b\le1$. For every local contraction $F$ and $n=2^k$ that fits with buffers in this direction,
+\begin{equation}
+ |Q(F)|\le q^{1-1/n} B_*^{1/n}\qquad(n\ge2). \tag{5}
+\end{equation}
+Place $F$ inside a cell of even width $d=2r+2$, with all endpoints at least one layer from both ends and $nd\le N_i$. Starting with $W_1=F$, reflect the occupied interval across its right boundary and multiply by the conjugate reflected copy. The new word $W_{2j}$ has norm at most one and width $2jd$. At each doubling the old word fits strictly inside a half-torus. Reflection Schwarz with the constant gives $|Q(W_j)|^2\le q Q(W_{2j})$. For words on the negative side apply this to their conjugate reflection on the positive side. Iteration proves (5), including $q=0$. There is no exact tiling requirement.
+
+Take $n$ tending to infinity with the available size. On a common limit the resulting measure has variation at most its mass. Indeed one can apply (5) to every continuous cylinder contraction, then use uniform density and measure duality. For a limiting mass zero use $n\ge2$ and bounded $q$. Indeed, if $dQ_\infty=h\,d|Q_\infty|$ with $|h|=1$, then $\int(1-\operatorname{Re}h)\,d|Q_\infty|=0$, hence $h=1$ almost everywhere. This step converts reflection positivity into ordinary positivity for these limiting combinations. No ergodic decomposition or cluster property is used here.
+
+\topic{Upper bound.} At fixed $m$, all rows $L_{\chi,m}=\sum_e\chi(e)\mu_{e,m}$ are positive by (4)--(5). On any event, Fourier inversion and the triangle inequality give
+\[
+ 0\le\mu_{e,m}(A)\le |K|^{-3}\sum_\chi L_{\chi,m}(A)=\mu_{0,m}(A).
+\]
+Deleting the incident coordinates along three axes gives $\mu_b\le\mu_0$. The full sum is a sum of positive rows. Taking its real part and discarding negative coefficients gives the upper bound in (1).
+
+\topic{Lower bound.} Order the six planes. Partition all nonzero classes by their first nonzero plane $jk$. In each part choose an axis $i$ outside $jk$. In that slicing $b_{jk}\ne0$ is magnetic. Each earlier zero either restricts the magnetic row or forces an electric coordinate to vanish. Within any surviving row the electric sum therefore runs over a subgroup with a character. By (4)--(5) this part has a positive limit. Adding the parts gives $\nu-\mu_0\ge0$. For the unsigned sum the lower bound already holds at finite volume by retaining the periodic term.
+\newpage
+
+\secname{4. Two maps between the local Hilbert spaces}
+At fixed spacing use the compact metrizable space of infinite links modulo vertex gauge transformations. Local continuous invariant functions are uniformly dense by cylinder approximation and vertex averaging. Each finite list fits on a contractible box eventually. Uniform mass bounds, separability and diagonal extraction therefore give simultaneous limits of all columns. Periodic site reflection positivity passes to the limit by (4). In this section the symbol $0$ in a Hilbert space subscript refers to the periodic theory. Use the ordinary $L^2$ closure of bounded continuous local tests strictly in positive time. The OS space is the completion after dividing out the null vectors of the form $\int\overline{JF}G\,d\mu$. Its seminorm is bounded by the ordinary norm.
+
+By (1) the density $r=d\rho/d\mu_0$ lies in $[1/M,C/M]$ almost everywhere. It is invariant under translations by uniqueness of the density. In the ergodic decomposition of $\mu_0$ for the countable translation group, $\rho$ is the same decomposition with weights multiplied by $r$. A particular exceptional phase of probability zero is not determined.
+
+\topic{Why the density respects reflection.} Every time-invariant $L^2(\mu_0)$ function $Y$ belongs to the positive-time closure. Translate each local approximation far enough forward, preserving its error. The same holds for $JY$, since $J$ reverses time translations. Applying reflection positivity to $Y-JY$ gives
+\[
+ 0\le\langle J(Y-JY),Y-JY\rangle=-\|Y-JY\|^2 .
+\]
+Thus $JY=Y$. For any bounded nonnegative time-invariant $u$, approximate $\sqrt u$ by real bounded positive-time cylinders clipped to its range bounds. Multiplying these approximants by a bounded positive-time test and taking limits gives
+\[
+ \int u\,\overline{JF}G\,d\mu_0
+   =\langle[\sqrt u\,F]_0,[\sqrt u\,G]_0\rangle_0 .
+\]
+In particular the left side is positive for $G=F$. Ordinary measure order alone would not suffice, since $\overline{JF}F$ can change sign.
+
+\topic{Unitary map.} With $u=r$ we obtain reflection positivity for $\rho$ and an isometry $[F]_\rho\mapsto[\sqrt r\,F]_0$. The inverse uses $1/\sqrt r$. Both bounded multipliers preserve the ordinary positive-time closure by the clipped approximation and density, and the equivalent ordinary norms give the same closure. Thus the maps compose to the identity on a dense image. Translation invariance gives intertwining, including multiplicities. The constant vector can map to a different invariant vector.
+
+\topic{Identity on tests.} Apply the same calculation to $r-1/M$ and $C/M-r$. The resulting two norm bounds make $I:[F]_0\mapsto[F]_\rho$ bounded and invertible. It intertwines the time operators and both signs of spatial translations. Hence it intertwines their joint spectral projections. Applying the norm bounds to $E_0(\Delta)[F]_0$ proves (2). Here $E_\rho(\Delta) I=I E_0(\Delta)$, whereas the unitary sends $F$ to $\sqrt r\,F$. These give different statements even when both spaces have the same spectrum.
+\newpage
+
+\secname{5. Transfer spectra and simultaneous limits}
+For a forward time step $V$ the site form makes $V$ symmetric. Iterating $\|[VF]\|^2\le\|[F]\|\,\|[V^2F]\|$ at doubled steps, with all ordinary norms bounded by stationarity, proves contractivity and preservation of nulls. Spatial translations are unitary and commute with $V$. At fixed spacing (2) holds for $V$ itself. Where $V\ge0$, energy on $\lambda>0$ is $-a^{-1}\log\lambda$ with $\lambda$ the transfer parameter. Treat $\lambda=0$ separately. For positive-type time plaquette weights the convolution across a bond is positive. Integrating temporal links projects onto vertex gauge invariants and commutes with this convolution. Sandwiching by spatial half-weights preserves positivity. Cutting at two such bonds gives bond reflection positivity for the periodic form, carried to $\rho$ by the same invariant multipliers. This makes $V$ positive.
+
+\topic{Scaling coordinates.} Let $a_s\downarrow0$ and $a_s N_{i,s}\to\infty$ on every axis, with fixed $K,\e$. Choose countably many real local readouts $|X_{j,s}|\le1$ in fixed bounded physical boxes up to $O(a_s)$ enlargement. Include their exact time reflections. Take all rational translates, rounded to nearest mesh points with odd rounding. Use joint laws on the compact countable product of $[-1,1]$ and set unavailable early coordinates to zero in reflection pairs. Common extraction gives (1) by Section 3 on continuous cylinders. For translations assume only on the periodic side, for every $j$,
+\begin{equation}
+ \lim_{h\downarrow0}\limsup_{s\to\infty}
+ \sup_{v\in a_s\Z^4,\ |v|\le h}
+ T_{0,s}(|\tau_v X_{j,s}-X_{j,s}|^2)=0 . \tag{6}
+\end{equation}
+Two successive rounded shifts differ from the rounded sum by at most $4a_s$. For their readout difference $D_s$, (6) gives $T_{0,s}(|D_s|^2)\to0$. To transfer this varying error, (4) with one slot constant and ordinary Schwarz in the deleted column give $|T_b(H)|^2\le T_{(0,m)}(|H|^2)$, using stationarity, reflection invariance of that column and $z_{0,m}\le1$. Three deletions give $T_{b,s}(|D_s|^2)^8\le T_{0,s}(|D_s|^{16})\to0$.
+
+Telescoping on cylinder polynomials now yields rational translation invariance. Strict positive-time support gives periodic site positivity in the limit. Condition (6), density and (1) give strong continuity in both ordinary norms, hence on the OS core and by contractivity on its completion. For every rational $t>0$, $V(t)=V(t/2)^2\ge0$. Extension to real translations yields $e^{-tH}$ with $H\ge0$ and commuting spatial unitaries. Section 4 applies first to rational shifts, then to their extensions and joint spectral projections by the spectral theorem.
+
+Remove the whole zero-energy subspace when comparing positive edges. Equivalence preserves its dimension but does not establish uniqueness of the vacuum or positivity of the remaining lower edge.
+
+\topic{A normalization check.} In a constrained illustration with $K=G=\Z_2$, impose a constant neutral label by nearest-neighbor equality. One label gives free links with weight one. The other enforces $du=B$ and contributes a factor eight per site. On a torus with $V$ sites the latter weight is zero outside the trivial class. Within that class there are $2^{V-1+4}$ solutions (vertex coboundaries and four holonomies), so its Haar integral is $8^V2^{V+3-4V}=8$. The free label thus has probability $1/9$ in the periodic theory, $8/9$ in the unsigned sum and $1/2$ in the signed sum, since $\sum_{e,m}(-1)^{e\cdot m}=8$. This illustration uses hard constraints outside the strictly positive plaquette assumptions. It makes no assertion about coexistence in a Wilson theory.
+\newpage
+
+\secname{6. Relation to PC-141 and earlier work}
+\topic{Which step is advanced?} The optional comparison in \href{https://openrsi.foundation/openrsi-physics/yang-mills/YM-E11/}{YM-E11} asks how a gap might pass from a simply connected cover to its quotient. For the flat sum, (2) identifies the positive spectral support without requiring identical mixed correlation functions. In an ergodic periodic limit the density is constant and the normalized laws agree. With several phases the density can change their weights. No comparison here identifies a selected zero-probability phase.
+
+\topic{Prior submissions.} Titov's \issue{6411}, Theorems 1--3, provides an unsigned reflected-product comparison, equality under clustering and a phase-density bound. The final paragraph of Part 2 also gives a lower bound when phase indicators have suitable nonnegative lattice approximants. Retaining the periodic summand in a positive sum already gives that elementary lower bound on events. Sun's Theorem 1 in \issue{7291} gives subset-dependent reflection powers, electric character projections and phase-space moment conditions. We claim none of those steps as new. The accompanying comparison gives the precise overlap.
+
+The additional argument is the ordinary measure comparison for the full phase (3), including its lower bound by partitioning nonzero fluxes, followed by two maps on OS spaces. It yields a two-sided bound on every joint spectral window of a common test. The limits use actual laws of bounded local coordinates. The proof does not assume a dense family of phase expectations with clustering of separated products. This change of hypotheses matters when comparing statements.
+
+\topic{Remaining work.} The flat two-cochain constraint excludes local defects. Neither the adjoint Wilson action nor a faithful quotient action in general follows by normalization. The comparison does not establish the dynamical endpoint hypotheses in Theorem 6 of \issue{6411} or Theorem 4 of \issue{7291}. For a physical continuum application one must still construct and identify the matched fields, justify any unbounded limits, prove totality, select the vacuum and obtain a gap on one side. A common subsequence by itself does not establish the ordered mesh and volume limits of PC-141.
+
+\secname{Sources and disclosure}
+{\small
+The physical distinction between line operators and local fields is discussed by Aharony, Seiberg and Tachikawa, \href{https://arxiv.org/abs/1305.0318}{arXiv:1305.0318}, and the flat twist construction by de Forcrand and Jahn, \href{https://arxiv.org/abs/hep-lat/0211004}{hep-lat/0211004}. For reflection estimates see Fr\"ohlich, Israel, Lieb and Simon, \href{https://math.caltech.edu/SimonPapers/93.pdf}{Commun. Math. Phys. 62 (1978), Theorem 4.1}, and Kanazawa, \href{https://arxiv.org/abs/0808.3442}{arXiv:0808.3442}, Lemma 2 and Theorem 5. The invariant-density method has a precedent in Fr\"ohlich, \href{https://doi.org/10.1016/0001-8708(77)90119-0}{Adv. Math. 23 (1977)}, Theorems 2.16 and 2.19. Localization of invariant functions, their invariance under reflection and the square-root insertion also appear in Goldstein and Guevara, \href{https://hexagonmath.org/pdf/2611.00321v2}{hexagon:2611.00321v2} (self-described as machine generated), Appendix~A, Lemma A.16, Theorem A.18 and Corollary A.29. We claim none of these steps as new. The required argument is given in Section 4 for completeness.
+
+ChatGPT and Claude assisted with derivations and internal checks. ChatGPT prepared this shorter proof and comparison, and Claude checked the argument again before release. The result has had no external human review, and no claim of priority is made.}
+\end{document}
